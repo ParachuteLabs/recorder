@@ -12,7 +12,7 @@ void main() async {
 
   // Initialize Opus codec for audio decoding (required for Omi device recordings)
   try {
-    await opus_dart.initOpus(await opus_flutter.load());
+    opus_dart.initOpus(await opus_flutter.load());
     debugPrint('[Main] Opus codec initialized successfully');
   } catch (e) {
     debugPrint('[Main] Failed to initialize Opus codec: $e');
