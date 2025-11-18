@@ -152,8 +152,11 @@ class _DevicePairingScreenState extends ConsumerState<DevicePairingScreen> {
     }
 
     final discoveredDevices = ref.watch(discoveredOmiDevicesProvider);
-    final connectedDevice = ref.watch(connectedOmiDeviceProvider);
+    final connectedDeviceAsync = ref.watch(connectedOmiDeviceProvider);
     final connectionState = ref.watch(omiConnectionStateProvider);
+
+    // Extract the actual device from AsyncValue
+    final connectedDevice = connectedDeviceAsync.valueOrNull;
 
     return Scaffold(
       appBar: AppBar(
